@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
+  }
+}
+
+.font-comic-ar {
+  font-family: 'Lalezar', 'Cairo', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-comic-latin {
+  font-family: 'Bangers', 'Cairo', sans-serif;
+  letter-spacing: 0.045em;
+}
+
+/* Bold comic-book ink card shadows */
+.comic-panel {
+  border: 3px solid #141118;
+  box-shadow: 5px 5px 0 #141118;
+}
+
+.comic-panel-sm {
+  border: 2.5px solid #141118;
+  box-shadow: 3px 3px 0 #141118;
+}
+
+.comic-btn {
+  border: 3px solid #141118;
+  box-shadow: 4px 4px 0 #141118;
+  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.1s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.12s ease;
+}
+
+.comic-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #141118;
+}
+
+.comic-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #141118;
+}
+
+.comic-text-stroke {
+  -webkit-text-stroke: 2px #141118;
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #141118;
+}
+
+.comic-text-stroke-lg {
+  -webkit-text-stroke: 5px #141118;
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 #141118;
+}
+
+/* Subtle Ben-Day halftone pattern for comic UI overlays */
+.halftone-dots {
+  background-image: radial-gradient(rgba(20, 17, 24, 0.16) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-btn,
+  .transition-transform,
+  .transition-opacity,
+  .transition-colors {
+    transition-duration: 0.01ms !important;
+  }
+}

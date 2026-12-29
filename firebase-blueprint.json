@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Game progress, fighter unlocks, win streak, and preferences for a signed-in player (no PII).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the player who owns this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "In-game player display name."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ar", "en", "es", "es-AR"],
+          "description": "Preferred UI language."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["duel", "waves"],
+          "description": "Last selected game mode."
+        },
+        "playerMode": {
+          "type": "string",
+          "enum": ["cpu", "2p"],
+          "description": "Last selected player mode."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"],
+          "description": "Last selected AI difficulty."
+        },
+        "p1Archetype": {
+          "type": "string",
+          "enum": ["fahd", "raad", "sakhr", "barq", "zill", "lahab", "tannin"],
+          "description": "Last selected Player 1 fighter."
+        },
+        "p2Archetype": {
+          "type": "string",
+          "enum": ["fahd", "raad", "sakhr", "barq", "zill", "lahab", "tannin"],
+          "description": "Last selected Player 2 or AI fighter."
+        },
+        "muted": {
+          "type": "boolean",
+          "description": "Whether arcade audio is muted."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest score achieved."
+        },
+        "bestCombo": {
+          "type": "integer",
+          "description": "Highest hit combo achieved."
+        },
+        "bestWave": {
+          "type": "integer",
+          "description": "Highest street wave reached."
+        },
+        "totalWins": {
+          "type": "integer",
+          "description": "Total duel wins."
+        },
+        "wavesClearedTotal": {
+          "type": "integer",
+          "description": "Legacy counter for total waves cleared."
+        },
+        "barqUnlocked": {
+          "type": "boolean",
+          "description": "Legacy flag indicating whether Barq is unlocked."
+        },
+        "winStreak": {
+          "type": "integer",
+          "description": "Current consecutive win streak."
+        },
+        "bestWinStreak": {
+          "type": "integer",
+          "description": "Highest consecutive win streak."
+        },
+        "unlockedFighters": {
+          "type": "array",
+          "description": "Bounded allowlist of permanently unlocked fighter IDs (max 7)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "language",
+        "mode",
+        "playerMode",
+        "difficulty",
+        "p1Archetype",
+        "p2Archetype",
+        "muted",
+        "bestScore",
+        "bestCombo",
+        "bestWave",
+        "totalWins",
+        "wavesClearedTotal",
+        "barqUnlocked",
+        "winStreak",
+        "bestWinStreak",
+        "unlockedFighters",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly private PII isolated from the player's game profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this private document."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Account email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-only player game profile, settings, win streak, and unlocked fighters."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only isolated PII document containing the player's email address."
+    }
+  }
+}
